@@ -5,7 +5,7 @@
 // Supported platforms:
 //   aicrew install          → all platforms (default)
 //   aicrew install all      → same as default
-//   aicrew install claude   → ~/Agents/ + ~/.claude/ commands, skills, hooks, MCP
+//   aicrew install claude   → ~/Agents/ + ~/.claude/ commands, skills, hooks and MCP guidance
 //   aicrew install cursor   → ~/Agents/ + ~/.cursor/mcp.json wired
 //   aicrew install codex    → ~/Agents/ + ~/.codex/skills/ + config.toml MCP
 //   aicrew install gemini   → ~/Agents/ populated + Gemini config instructions
@@ -26,8 +26,7 @@ const AGENTS_DIR               = expandHome('~/Agents');
 const CODEX_SKILLS_PACKAGE_DIR = path.join(__dirname, '..', 'codex-skills');
 const CODEX_SKILLS_TARGET_DIR  = expandHome('~/.codex/skills');
 const MCP_CONFIG_DIR           = path.join(__dirname, '..', 'config', 'mcp');
-const CLAUDE_MCP_LINK          = expandHome('~/.claude/.mcp.json');
-const CURSOR_MCP_LINK          = expandHome('~/.cursor/mcp.json');
+const CURSOR_MCP_CONFIG        = expandHome('~/.cursor/mcp.json');
 const CODEX_CONFIG_FILE        = expandHome('~/.codex/config.toml');
 
 // ─── Shared: ~/Agents/ ───────────────────────────────────────────────────────
@@ -76,9 +75,7 @@ function installClaude() {
   registerStopHook(SETTINGS_FILE, memScript, 'session-memory.py');
   registerPreToolUseHook(SETTINGS_FILE, secScript, 'security-guard.py');
 
-  // MCP
-  console.log('\nMCP servers:');
-  symlinkMcp(path.join(MCP_CONFIG_DIR, 'claude.json'), CLAUDE_MCP_LINK, 'Claude Code');
+  console.log('\nClaude MCP: use native registration (see aicrew install mcp).');
 
   const cmdCount = fs.existsSync(COMMANDS_DIR)
     ? fs.readdirSync(COMMANDS_DIR).filter(f => f.endsWith('.md')).length
@@ -88,10 +85,10 @@ function installClaude() {
   console.log(`Slash commands available (${cmdCount}): /dev /fix /quick /team /conclude`);
   console.log('  /brainstorm /session /handoff /lean   (/normal = /lean off)');
   console.log('  Maintenance (rare): /maintain /update-skills /harness-audit /benchmark');
-  console.log('\nMCP config wired — install server binaries if not already done:');
-  console.log('  npm install -g codebase-memory-mcp   # required for graph queries');
-  console.log('  npm install -g token-optimizer-mcp   # optional');
-  console.log('  # context-mode: no install needed (auto via npx)');
+  console.log('\nFor graph queries, install the server and register it with Claude Code:');
+  console.log('  npm install -g codebase-memory-mcp@0.13.0   # required for graph queries');
+  console.log('  claude mcp add --scope user codebase-memory-mcp -- codebase-memory-mcp');
+  console.log('  Context Mode: optional upstream plugin (see aicrew install mcp)');
   console.log('  Run `aicrew install mcp` for the full checklist.');
   console.log('\nOpen Claude Code in any project and type /dev to start.');
 }
@@ -105,23 +102,16 @@ function installCursor() {
 
   // Cursor MCP config
   console.log('\nMCP servers (~/.cursor/mcp.json):');
-  const cursorLocalSrc    = path.join(MCP_CONFIG_DIR, 'cursor.local.json');
-  const cursorTemplateSrc = path.join(MCP_CONFIG_DIR, 'cursor.json');
-  if (!fs.existsSync(cursorLocalSrc) && fs.existsSync(cursorTemplateSrc)) {
-    fs.copyFileSync(cursorTemplateSrc, cursorLocalSrc);
-    console.log(`  ✓  Created local:     config/mcp/cursor.local.json (fill in real API keys)`);
-  }
-  symlinkMcp(cursorLocalSrc, CURSOR_MCP_LINK, 'Cursor');
+  installMcpTemplate(path.join(MCP_CONFIG_DIR, 'cursor.json'), CURSOR_MCP_CONFIG, 'Cursor');
 
   console.log('\n=== Cursor install complete ===');
-  console.log('MCP config wired via ~/.cursor/mcp.json');
+  console.log('MCP config path: ~/.cursor/mcp.json');
   console.log('\nNext steps:');
   console.log('  1. Install MCP server binaries (one-time per machine):');
-  console.log('       npm install -g codebase-memory-mcp   # required for graph queries');
-  console.log('       npm install -g token-optimizer-mcp   # optional token budgeting');
-  console.log('       # context-mode: no install needed (auto via npx)');
+  console.log('       npm install -g codebase-memory-mcp@0.13.0   # required for graph queries');
+  console.log('       Context Mode: optional upstream plugin (see aicrew install mcp)');
   console.log('       Run `aicrew install mcp` for the full checklist.');
-  console.log('  2. Fill in real API keys in: config/mcp/cursor.local.json');
+  console.log('  2. Optional servers: review config/mcp/cursor.optional.json and merge the entries you need');
   console.log('  3. Run `aicrew agent-kit init ./agent-kit` to set up shared Cursor rules');
   console.log('  4. Run `aicrew cursor-plugin init` to scaffold multi-tool terminal panel');
   console.log('\nSlash commands (/dev, /fix, /quick, /team, etc.) available via Cursor\'s Claude integration.');
@@ -130,12 +120,7 @@ function installCursor() {
 
 // ─── Platform: Codex ─────────────────────────────────────────────────────────
 
-function installCodex() {
-  console.log('\n=== aicrew — Install: Codex ===\n');
-
-  ensureAgents();
-
-  // Codex skills
+function installCodexSkills() {
   console.log('\nCodex skills (~/.codex/skills/):');
   if (fs.existsSync(CODEX_SKILLS_PACKAGE_DIR)) {
     if (!fs.existsSync(CODEX_SKILLS_TARGET_DIR)) {
@@ -153,6 +138,14 @@ function installCodex() {
     mkdirp(skillTarget);
     mergeSkills(path.join(SKILLS_PACKAGE_DIR, name), skillTarget, CODEX_SKILLS_TARGET_DIR);
   }
+}
+
+function installCodex() {
+  console.log('\n=== aicrew — Install: Codex ===\n');
+
+  ensureAgents();
+
+  installCodexSkills();
 
   // Codex MCP via config.toml
   console.log('\nMCP servers (~/.codex/config.toml):');
@@ -166,9 +159,9 @@ function installCodex() {
   console.log(`Skills available (${skillCount}): aicrew-dev, aicrew-fix, aicrew-quick, aicrew-harness, aicrew-team, aicrew-maintain, aicrew-conclude`);
   console.log('  aicrew-update-skills, aicrew-harness-audit, aicrew-benchmark, brainstorm, lean');
   console.log('  aicrew-install, aicrew-update, aicrew-status, aicrew-session, aicrew-handoff');
-  console.log('\nMCP config patched — install server binary if not already done:');
-  console.log('  npm install -g codebase-memory-mcp   # required for graph queries');
-  console.log('  # context-mode: no install needed (auto via npx)');
+  console.log('\nFor graph queries, install the server binary if needed:');
+  console.log('  npm install -g codebase-memory-mcp@0.13.0   # required for graph queries');
+  console.log('  Context Mode: optional upstream plugin (see aicrew install mcp)');
   console.log('  Run `aicrew install mcp` for the full checklist.');
   console.log('\nInvoke via your Codex UI\'s skill picker.');
 }
@@ -231,29 +224,11 @@ function install() {
   registerStopHook(SETTINGS_FILE, memScript, 'session-memory.py');
   registerPreToolUseHook(SETTINGS_FILE, secScript, 'security-guard.py');
 
-  // Codex
-  console.log('\nCodex skills:');
-  if (fs.existsSync(CODEX_SKILLS_PACKAGE_DIR)) {
-    if (!fs.existsSync(CODEX_SKILLS_TARGET_DIR)) {
-      copyDir(CODEX_SKILLS_PACKAGE_DIR, CODEX_SKILLS_TARGET_DIR);
-      console.log(`  ✓  Copied skills to   ${CODEX_SKILLS_TARGET_DIR}`);
-    } else {
-      mergeSkills(CODEX_SKILLS_PACKAGE_DIR, CODEX_SKILLS_TARGET_DIR, CODEX_SKILLS_TARGET_DIR);
-    }
-  } else {
-    console.log(`  ⚠  Missing:           ${CODEX_SKILLS_PACKAGE_DIR}`);
-  }
+  installCodexSkills();
 
   // MCP configs
   console.log('\nMCP servers:');
-  symlinkMcp(path.join(MCP_CONFIG_DIR, 'claude.json'), CLAUDE_MCP_LINK, 'Claude Code');
-  const cursorLocalSrc    = path.join(MCP_CONFIG_DIR, 'cursor.local.json');
-  const cursorTemplateSrc = path.join(MCP_CONFIG_DIR, 'cursor.json');
-  if (!fs.existsSync(cursorLocalSrc) && fs.existsSync(cursorTemplateSrc)) {
-    fs.copyFileSync(cursorTemplateSrc, cursorLocalSrc);
-    console.log(`  ✓  Created local:     config/mcp/cursor.local.json (fill in real API keys)`);
-  }
-  symlinkMcp(cursorLocalSrc, CURSOR_MCP_LINK, 'Cursor');
+  installMcpTemplate(path.join(MCP_CONFIG_DIR, 'cursor.json'), CURSOR_MCP_CONFIG, 'Cursor');
   registerCodexMcpServers(CODEX_CONFIG_FILE, path.join(MCP_CONFIG_DIR, 'codex.toml'));
 
   // Summary
@@ -272,10 +247,9 @@ function install() {
   console.log('               aicrew-session  aicrew-handoff  aicrew-normal');
   console.log('\nCursor:        Slash commands via Claude integration; MCP wired; see agent-kit');
   console.log('Gemini CLI:    ~/Agents/ populated; wire manually per Gemini CLI config');
-  console.log('\nMCP config wired — install server binaries if not already done (one-time):');
-  console.log('  npm install -g codebase-memory-mcp   # required for graph queries');
-  console.log('  npm install -g token-optimizer-mcp   # optional (Cursor)');
-  console.log('  # context-mode: no install needed (auto via npx)');
+  console.log('\nGraph MCP setup (optional):');
+  console.log('  npm install -g codebase-memory-mcp@0.13.0   # required for graph queries');
+  console.log('  Context Mode: optional upstream plugin (see aicrew install mcp)');
   console.log('  Run `aicrew install mcp` for the full checklist with paths and notes.');
   console.log('\nRun `aicrew status` to verify per-platform install state.');
 }
@@ -287,20 +261,19 @@ function installMcp() {
   console.log('`aicrew install` wires MCP config files only — it does NOT install server binaries.');
   console.log('Run the commands below once per machine to install the servers themselves.\n');
 
-  console.log('1. codebase-memory-mcp  (required — powers graph queries, ~500 tok vs ~80K grep)');
-  console.log('   npm install -g codebase-memory-mcp');
+  console.log('1. codebase-memory-mcp (optional graph queries)');
+  console.log('   npm install -g codebase-memory-mcp@0.13.0');
   console.log('   Binary lands at: ~/.local/bin/codebase-memory-mcp  (or your npm global bin)');
-  console.log('   Source: https://github.com/DeusData/codebase-memory-mcp\n');
+  console.log('   Release and portable Linux assets: https://github.com/DeusData/codebase-memory-mcp/releases/tag/v0.13.0\n');
 
-  console.log('2. context-mode  (no install needed)');
-  console.log('   Config uses `npx -y context-mode` — auto-downloaded on first MCP use.\n');
+  console.log('   Claude Code user setup: claude mcp add --scope user codebase-memory-mcp -- codebase-memory-mcp');
+  console.log('2. Context Mode (optional upstream plugin, Node 24.15+ for 2.2.25)');
+  console.log('   https://github.com/mksglu/context-mode/blob/main/install.md\n');
 
-  console.log('3. token-optimizer-mcp  (optional — Cursor only)');
-  console.log('   npm install -g token-optimizer-mcp');
-  console.log('   Cursor config points to the global node_modules dist path.\n');
+  console.log('3. Optional Cursor entries: config/mcp/cursor.optional.json\n');
 
   console.log('After installing, restart your AI tool to pick up the new servers.');
-  console.log('Verify with: aicrew status');
+  console.log('Check registration with your host’s MCP tools, such as `claude mcp list`.');
 }
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
@@ -321,31 +294,23 @@ function mergeSkills(src, dest, baseDir) {
   }
 }
 
-function symlinkMcp(src, link, label) {
-  if (!fs.existsSync(src)) {
-    console.log(`  ⚠  Missing source:    ${src}`);
+function installMcpTemplate(source, destination, platform) {
+  if (!fs.existsSync(source)) {
+    console.log(`  ⚠  Missing source:    ${source}`);
     return;
   }
-  if (fs.existsSync(link) || fs.existsSync(link.replace(/\/$/, ''))) {
-    try {
-      const stat = fs.lstatSync(link);
-      if (stat.isSymbolicLink()) {
-        const current = fs.readlinkSync(link);
-        if (current === src) {
-          console.log(`  ↻  Already linked:   ${label} (${link})`);
-          return;
-        }
-        fs.unlinkSync(link);
-      } else {
-        const backup = link + '.bak';
-        fs.renameSync(link, backup);
-        console.log(`  ✓  Backed up:        ${backup}`);
-      }
-    } catch (_) {}
+  mkdirp(path.dirname(destination));
+  try {
+    fs.copyFileSync(source, destination, fs.constants.COPYFILE_EXCL);
+    console.log(`  ✓  Installed:        ${platform} (${destination})`);
+  } catch (error) {
+    if (error.code !== 'EEXIST') throw error;
+    if (!fs.existsSync(destination)) {
+      console.log(`  ⚠  Unreadable config: ${destination} (repair the existing path before merging ${source})`);
+    } else {
+      console.log(`  ↻  Kept existing:    ${destination} (review ${source} for new defaults)`);
+    }
   }
-  mkdirp(path.dirname(link));
-  fs.symlinkSync(src, link);
-  console.log(`  ✓  Linked:           ${label} → ${path.basename(src)}`);
 }
 
 module.exports = { install, installClaude, installCursor, installCodex, installGemini, installMcp };

@@ -3,7 +3,7 @@
 Use this file to extend the global `karpathy-guardrails` agent for this repo.
 
 Base agent: `~/Agents/agents/karpathy-guardrails.md`  
-Attribution: [forrestchang/andrej-karpathy-skills](https://github.com/forrestchang/andrej-karpathy-skills) (MIT)
+Attribution: [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills/blob/main/skills/karpathy-guidelines/SKILL.md) (MIT)
 
 ## Project-specific additions
 

@@ -12,7 +12,7 @@ All platforms consume from there — via symlinks, merged copies, or config refe
 | Platform | Install method | Skills land at |
 |----------|---------------|----------------|
 | **Claude Code** | `aicrew install claude` | `~/.claude/commands/`, `~/.claude/skills/`, hooks in `~/.claude/settings.json` |
-| **Cursor** | `aicrew install cursor` | `~/.cursor/mcp.json` → `config/mcp/cursor.local.json`; rules via `~/Agents/agents/` |
+| **Cursor** | `aicrew install cursor` | `~/.cursor/mcp.json` seeded on first install; rules via `~/Agents/agents/` |
 | **Codex** | `aicrew install codex` | `~/.codex/skills/aicrew-*/`, MCP in `~/.codex/config.toml` |
 | **Gemini CLI** | `aicrew install gemini` | `~/Agents/` populated; see Gemini config note below |
 | **Antigravity** | (reads `~/Agents/` directly) | Reference `~/Agents/commands/` in Antigravity config |
@@ -79,13 +79,13 @@ The first two paths are for Claude Code. The third is for Codex. Open your codin
 - Slash commands via `~/.claude/commands/*.md` (symlinked from `~/Agents/commands/`)
 - Skills readable from `~/.claude/skills/` (merged copy of `~/Agents/`)
 - Hooks auto-registered in `~/.claude/settings.json`
-- MCP servers wired via `~/.claude/.mcp.json`
+- Use Claude Code’s native MCP registration
 - Interactive checkpoints: uses `AskUserQuestion` tool
 
 ### Cursor
 - Commands available if `~/.claude/commands/` is symlinked or referenced (via Cursor's Claude integration)
 - Rules loaded from `~/.cursor/rules/` (symlinked from `~/Agents/agents/`)
-- MCP wired via `~/.cursor/mcp.json` → `config/mcp/cursor.local.json` (API keys gitignored)
+- Graph server config is seeded in `~/.cursor/mcp.json` when absent
 - Agent-kit: `aicrew agent-kit init` creates a single-source-of-truth rules folder
 - Cursor plugin: `aicrew cursor-plugin init` scaffolds a multi-tool terminal extension
 - Interactive checkpoints: uses `askFollowupQuestion` tool

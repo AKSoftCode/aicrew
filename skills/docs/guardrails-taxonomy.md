@@ -85,7 +85,7 @@ aicrew borrows **patterns** — not code — from its architecture. No Headroom 
 |---|---|---|
 | **CCR — Compress-Cache-Retrieve** | Slice reads in Scout (`context-economy`); `/handoff` compacts state for cross-tool hand-off. Full CCR retrieval is not automated. | Partial |
 | **ContentRouter** | `/quick` Scout discovery order routes exploration to `codebase-memory-mcp` graph queries before any file reads. Different content types get different strategies. | Equivalent |
-| **CacheAligner (prefix stabilization)** | `AGENTS.md` / `CLAUDE.md` are written once and stay stable — the static system prompt prefix maximises KV-cache hits. `token-optimizer-mcp` reinforces cache-aware summarisation. | Equivalent |
+| **CacheAligner (prefix stabilization)** | `AGENTS.md` / `CLAUDE.md` are written once and stay stable — the static system prompt prefix maximises KV-cache hits. | Equivalent |
 | **RollingWindow / IntelligentContext** | `/lean` + `context-economy` drop lower-value reads; `/handoff` prunes conversation history at phase boundaries before switching tools. | Equivalent |
 | **`headroom learn` → AGENTS.md** | `/conclude` Learnings section proposes corrections to `AGENTS.md`; `session-memory.py` hook journals every session for post-hoc review. | Equivalent |
 | **Token budget as a guardrail** | Context headroom is now a named rail type in this taxonomy (see below). | New |

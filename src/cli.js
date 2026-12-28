@@ -171,7 +171,7 @@ COMMANDS
   install [platform]     Install for all platforms or one platform
   update  [platform]     Re-run install to pick up new skills (preserves your edits)
   status                 Show per-platform install state
-  doctor                 Verify MCP server binaries are installed and reachable
+  doctor                 Inspect MCP executable and configuration paths
   benchmark [options]    Estimate token savings for a project (--report writes .ai/reports/)
   agent-kit init [path]  Scaffold Cursor-rules single source of truth (default: ./agent-kit)
   cursor-plugin init [path]  Scaffold Cursor extension (default: ./cursor-multi-tool-plugin)
@@ -180,7 +180,7 @@ COMMANDS
 INSTALL PLATFORMS
   aicrew install             All platforms (default)
   aicrew install all         Same as above
-  aicrew install claude      Claude Code: ~/Agents/, ~/.claude/commands/, hooks, MCP
+  aicrew install claude      Claude Code: ~/Agents/, ~/.claude/commands/, hooks and MCP guidance
   aicrew install cursor      Cursor: ~/Agents/, ~/.cursor/mcp.json
   aicrew install codex       Codex: ~/Agents/, ~/.codex/skills/, config.toml MCP
   aicrew install gemini      Gemini CLI: ~/Agents/ populated + setup instructions
@@ -189,9 +189,8 @@ INSTALL PLATFORMS
   ~/Agents/ is always populated as shared source of truth — even for platform-specific installs.
 
   NOTE: aicrew install wires MCP config files only. To install the MCP server binaries:
-    npm install -g codebase-memory-mcp   # required for graph queries
-    npm install -g token-optimizer-mcp   # optional (Cursor)
-    # context-mode: no install needed — auto via npx
+    npm install -g codebase-memory-mcp@0.13.0   # required for graph queries
+    # Context Mode: optional upstream plugin (see aicrew install mcp)
 
 AFTER INSTALL
   Claude Code — daily slash commands:
@@ -229,7 +228,6 @@ function showStatus() {
   const codexSkillsDir = expandHome('~/.codex/skills');
   const sharedDir      = expandHome('~/Agents');
   const cursorMcpLink  = expandHome('~/.cursor/mcp.json');
-  const claudeMcpLink  = expandHome('~/.claude/.mcp.json');
 
   const ok  = (s) => `  ✓  ${s}`;
   const warn = (s) => `  ⚠  ${s}`;
@@ -291,10 +289,7 @@ function showStatus() {
     console.log(warn('~/.claude/settings.json — not found'));
   }
 
-  const claudeMcpOk = fs.existsSync(claudeMcpLink);
-  console.log(claudeMcpOk
-    ? ok(`~/.claude/.mcp.json — MCP linked`)
-    : warn('~/.claude/.mcp.json — not linked (run `aicrew install claude`)'));
+  console.log('For Claude MCP registration and status, use `claude mcp list`.');
 
   // ── Cursor
   console.log('\nCursor:');
@@ -302,10 +297,10 @@ function showStatus() {
     const stat = fs.lstatSync(cursorMcpLink);
     const linked = stat.isSymbolicLink();
     console.log(linked
-      ? ok(`~/.cursor/mcp.json — MCP linked`)
+      ? ok(`~/.cursor/mcp.json — MCP config present`)
       : ok(`~/.cursor/mcp.json — exists (not a symlink)`));
   } catch (_) {
-    console.log(warn('~/.cursor/mcp.json — not linked (run `aicrew install cursor`)'));
+    console.log(warn('~/.cursor/mcp.json — not configured (run `aicrew install cursor`)'));
   }
 
   // ── Codex
@@ -371,32 +366,18 @@ function runDoctor() {
     console.log(ok(`codebase-memory-mcp — found: ${cmBin}`));
   } else {
     console.log(bad('codebase-memory-mcp — NOT found (required for graph queries)'));
-    issues.push('npm install -g codebase-memory-mcp');
+    issues.push('npm install -g codebase-memory-mcp@0.13.0');
   }
 
-  // 2. context-mode (npx, no install needed)
-  const npxBin = whichBin('npx');
-  console.log(npxBin
-    ? ok('context-mode — auto via npx (no install needed)')
-    : warn('context-mode — npx not found; install Node.js to enable auto-download'));
-  if (!npxBin) issues.push('Install Node.js (provides npx) so context-mode can auto-run');
-
-  // 3. token-optimizer-mcp (optional)
-  const toBin = whichBin('token-optimizer-mcp');
-  console.log(toBin
-    ? ok(`token-optimizer-mcp — found: ${toBin}`)
-    : warn('token-optimizer-mcp — not found (optional, Cursor only)'));
-
-  // 4. MCP config wiring
-  console.log('');
+  console.log('Claude MCP: check registered servers with `claude mcp list`.');
   const cursorMcp = expandHome('~/.cursor/mcp.json');
-  const claudeMcp = expandHome('~/.claude/.mcp.json');
-  console.log(fs.existsSync(cursorMcp) ? ok('~/.cursor/mcp.json — wired') : warn('~/.cursor/mcp.json — not wired (run `aicrew install cursor`)'));
-  console.log(fs.existsSync(claudeMcp) ? ok('~/.claude/.mcp.json — wired') : warn('~/.claude/.mcp.json — not wired (run `aicrew install claude`)'));
+  console.log(fs.existsSync(cursorMcp)
+    ? ok('~/.cursor/mcp.json — config present')
+    : warn('~/.cursor/mcp.json — missing (run `aicrew install cursor`)'));
 
   console.log('');
   if (issues.length === 0) {
-    console.log('All required MCP servers are reachable. You are good to go.');
+    console.log('The graph server executable is on PATH or in ~/.local/bin.');
   } else {
     console.log('Action items:');
     issues.forEach(i => console.log(`  • ${i}`));

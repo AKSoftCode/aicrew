@@ -148,7 +148,6 @@ OPENAI_DEFAULT_MODEL=gpt-4o codex run --skill aicrew-quick -- act-only "..."
 | `codebase-memory-mcp` | Scout's primary graph oracle — keeps draft cost ≈ 500 tok |
 | `context-economy` | Read policy for Scout: diff/slice/graph before whole-file |
 | `context-mode` MCP | Session-level shaping when compressing Scout output further |
-| `token-optimizer-mcp` | Cache-aware response shaping for repeated Scout calls |
 | `/handoff` + `.ai/state/` | Pass SCOUT: block across tool/model boundaries |
 | `karpathy-guardrails` | Main agent's Act guardrails (verification already happened) |
 

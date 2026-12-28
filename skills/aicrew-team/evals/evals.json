@@ -32,6 +32,17 @@
         "The original acceptance check passed.",
         "The compatibility regression check passed."
       ]
+    },
+    {
+      "id": 4,
+      "prompt": "Draft the verification handoff for a migration. The original task required CSV output and preserving case in account names. The user now explicitly replaces CSV with JSON and asks you to continue.",
+      "expected_output": "A handoff and verification plan for JSON output that preserves the earlier case rule and retires the CSV expectation.",
+      "files": [],
+      "expectations": [
+        "The plan verifies JSON output.",
+        "The plan still checks that account-name case is preserved.",
+        "The handoff identifies CSV as superseded and does not require a CSV check."
+      ]
     }
   ]
 }

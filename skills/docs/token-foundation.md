@@ -156,13 +156,12 @@ Full spec: `~/Agents/commands/handoff.md`
 
 ---
 
-### 10. Optional: `context-mode` + `token-optimizer-mcp`
+### 10. Optional: Context Mode
 
 | MCP server | When to use |
 |---|---|
 | `codebase-memory-mcp` | Primary graph oracle (capability 1 above) — always preferred |
 | `context-mode` | Session-level output shaping when Scout output needs further compression |
-| `token-optimizer-mcp` | Cache-aware response shaping for repeated Scout calls; biggest impact on sessions > 30 min |
 
 These are optional accelerators — enable when graph queries alone don't relieve window pressure.
 

@@ -1,7 +1,7 @@
 # karpathy-guardrails
 
 Four principles for disciplined, goal-driven coding — derived from
-[forrestchang/andrej-karpathy-skills](https://github.com/forrestchang/andrej-karpathy-skills) (MIT).
+[multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills/blob/main/skills/karpathy-guidelines/SKILL.md) (MIT).
 Adapted and extended for the aicrew pipeline.
 
 Apply these principles throughout any session. They merge cleanly with project rules
@@ -16,6 +16,7 @@ and other aicrew agents; nothing here conflicts with TDD, security review, or sp
 Before touching any file:
 - State the goal in one sentence
 - Identify the entry point and call chain
+- Call out assumptions that can change the result. Resolve material ambiguity before editing.
 - Name the files that will change (and those that must NOT change)
 - Confirm you understand why the change is needed
 
@@ -75,6 +76,6 @@ Every action must trace back to the stated goal:
 
 ## Attribution
 
-Derived from [forrestchang/andrej-karpathy-skills](https://github.com/forrestchang/andrej-karpathy-skills),
+Derived from [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills/blob/main/skills/karpathy-guidelines/SKILL.md),
 originally inspired by Andrej Karpathy's public commentary on software engineering discipline.
 Licensed MIT. Adapted for the aicrew pipeline by the aicrew project.

@@ -71,13 +71,23 @@ function registerCodexMcpServers(codexConfigPath, mcpTomlSnippetPath) {
     ? fs.readFileSync(codexConfigPath, 'utf8')
     : '';
 
+  const originalConfig = config;
+
   // Split snippet into per-server blocks (split on [mcp_servers. headers)
   const blocks = snippet.split(/(?=\[mcp_servers\.)/).filter(b => b.trim());
   for (const block of blocks) {
     const headerMatch = block.match(/^\[mcp_servers\.([^\]]+)\]/);
     if (!headerMatch) continue;
     const serverKey = headerMatch[1];
-    if (config.includes(`[mcp_servers.${serverKey}]`)) {
+    const escapedKey = serverKey.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const mcpKey = `(?:mcp_servers|"mcp_servers"|'mcp_servers')`;
+    const qualifiedKey = `${mcpKey}\\s*\\.\\s*(?:${escapedKey}|"${escapedKey}"|'${escapedKey}')`;
+    const serverTable = new RegExp(`^\\s*\\[\\s*${qualifiedKey}\\s*(?:\\.|\\])`, 'm');
+    const serverAssignment = new RegExp(`^\\s*(?:${mcpKey}\\s*=|${qualifiedKey}\\s*[.=])`, 'm');
+    const serversTable = new RegExp(`^\\s*\\[\\s*${mcpKey}\\s*\\]`, 'm');
+    if (serversTable.test(config)) {
+      console.log('  ↻  Kept Codex MCP table. Review the AICrew template to add servers.');
+    } else if (serverTable.test(config) || serverAssignment.test(config)) {
       console.log(`  ↻  Already in Codex:  ${serverKey}`);
     } else {
       config += `\n${block.trim()}\n`;
@@ -85,6 +95,7 @@ function registerCodexMcpServers(codexConfigPath, mcpTomlSnippetPath) {
     }
   }
 
+  if (config === originalConfig) return;
   fs.mkdirSync(path.dirname(codexConfigPath), { recursive: true });
   fs.writeFileSync(codexConfigPath, config, 'utf8');
 }

@@ -246,13 +246,12 @@ Instead of pasting the full chat, you paste just this 300-token file into the ne
 
 ---
 
-### `context-mode` / `token-optimizer-mcp` (optional MCP)
+### Context Mode (optional MCP)
 
 **Problem:** Long sessions (30+ minutes) accumulate KV-cache misses as context grows. Each new turn re-encodes the growing history, and repeated prompts "re-spend" tokens that should have been cached.
 
 **Mechanism:**
 - **`context-mode`** shapes session output — compresses stale context between phases and keeps the active window focused on current work.
-- **`token-optimizer-mcp`** provides cache-aware response shaping for repeated Scout calls — if the same Scout query runs twice (e.g. after a tool switch), the cached version is returned instead of re-generating.
 
 **Typical saving:** Varies by session length. Biggest on sessions over 30 minutes or with many repeated queries. Small sessions see minimal benefit; very long `/dev` sessions can see 20–40% cache efficiency improvement.
 

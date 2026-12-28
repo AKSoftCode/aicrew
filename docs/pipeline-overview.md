@@ -95,7 +95,7 @@ All three commands carry **identical** token capabilities. Full detail: [`skills
 | 7 | `.ai/state` checkpoints | Durable session state at every gate |
 | 8 | `/compact` between phases | Prune stale context at phase boundaries |
 | 9 | `/handoff` on tool switch | Compact state file when switching tools or models |
-| 10 | Optional `context-mode` + `token-optimizer-mcp` | Session shaping for long runs (> 30 min) |
+| 10 | Optional Context Mode | Session shaping for long runs (> 30 min) |
 | 11 | Caveman default output | Terse by default; `/normal` or `/lean off` for verbose |
 
 ### Token figures (illustrative — project-dependent)

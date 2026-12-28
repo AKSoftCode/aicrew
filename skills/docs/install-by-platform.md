@@ -1,6 +1,6 @@
 # Install by Platform
 
-Step-by-step install guide for each supported platform. One command per platform — then run any aicrew action immediately.
+Run these setup commands from an AICrew checkout. Skills CLI installation for individual portable skills is covered in the [README](../../README.md).
 
 **Source of truth:** `~/Agents/` (populated for every platform)
 **Full action matrix:** [`platform-entry-points.md`](./platform-entry-points.md)
@@ -12,7 +12,7 @@ Step-by-step install guide for each supported platform. One command per platform
 ### Install
 
 ```bash
-npx aicrew install claude
+node bin/aicrew.js install claude
 # or, after cloning and installing globally:
 aicrew install claude
 ```
@@ -25,7 +25,7 @@ aicrew install claude
 | `~/.claude/commands/` | Symlinks → `~/Agents/commands/*.md` (slash commands) |
 | `~/.claude/skills/` | Merged copy of `~/Agents/` (Claude skill reader) |
 | `~/.claude/settings.json` | Merged hook entries (`session-memory.py`, `security-guard.py`) |
-| `~/.claude/.mcp.json` | Symlink → `config/mcp/claude.json` |
+| Claude MCP | Register the graph server with Claude Code if you want graph queries. |
 
 ### First command to run
 
@@ -78,18 +78,15 @@ Tune with `ECC_HOOK_PROFILE=minimal|standard|strict`.
 
 ### MCP
 
-`~/.claude/.mcp.json` → `config/mcp/claude.json` (symlinked).
-Core servers: `codebase-memory-mcp`, `context-mode`, `token-optimizer-mcp`.
-
-`aicrew install` only **wires the config** — it does not install server binaries. After install, run:
+Register the graph server with Claude Code and check its registration:
 
 ```bash
-npm install -g codebase-memory-mcp   # graph index binary (required for graph queries)
-npm install -g token-optimizer-mcp   # optional token budgeting server
-# context-mode: no install needed — auto-downloaded via npx on first use
+npm install -g codebase-memory-mcp@0.13.0
+claude mcp add --scope user codebase-memory-mcp -- codebase-memory-mcp
+claude mcp list
 ```
 
-Or run `aicrew install mcp` for the full checklist.
+The installer sets up skills, slash commands, and hooks. Claude Code handles user-scoped MCP registration. For project-scoped registration, use the [Claude Code MCP guide](https://code.claude.com/docs/en/mcp).
 
 ### Interactive checkpoints
 
@@ -104,7 +101,7 @@ Known tool (use if available): `AskUserQuestion`.
 ### Install
 
 ```bash
-npx aicrew install cursor
+node bin/aicrew.js install cursor
 # or after global install:
 aicrew install cursor
 ```
@@ -114,8 +111,7 @@ aicrew install cursor
 | Location | Contents |
 |----------|----------|
 | `~/Agents/` | Shared source of truth |
-| `~/.cursor/mcp.json` | Symlink → `config/mcp/cursor.local.json` |
-| `config/mcp/cursor.local.json` | Seeded from template (gitignored — fill real API keys here) |
+| `~/.cursor/mcp.json` | Graph server config is copied on first install. Existing paths are preserved. |
 
 ### First command to run
 
@@ -143,19 +139,9 @@ aicrew cursor-plugin init    # scaffold a multi-tool terminal extension
 
 ### MCP
 
-`~/.cursor/mcp.json` symlinks to `config/mcp/cursor.local.json`.
-`config/mcp/cursor.json` is the committed template (no secrets).
-Fill API keys in `cursor.local.json` (gitignored).
+The installer copies the graph server entry to `~/.cursor/mcp.json` when the path is absent. Install the server separately with `npm install -g codebase-memory-mcp@0.13.0`.
 
-`aicrew install` only **wires the config** — install the core servers first:
-
-```bash
-npm install -g codebase-memory-mcp   # required for graph queries
-npm install -g token-optimizer-mcp   # optional; Cursor config uses the global install path
-# context-mode: no install needed — auto-downloaded via npx on first use
-```
-
-Optional servers: GitHub, filesystem, memory, Brave, Playwright, SQLite, Postgres, GitKraken, Perplexity.
+To add extra servers, merge only the entries you need from [cursor.optional.json](../../config/mcp/cursor.optional.json). Fill workspace paths and secrets in your user configuration. Filesystem and memory require Node 24+. Playwright MCP and Brave Search need Node 20+. Perplexity requires Node 18+. The GitKraken entry uses GitLens's installed helper.
 
 ### Interactive checkpoints
 
@@ -170,7 +156,7 @@ Known tool (use if available): `askFollowupQuestion`.
 ### Install
 
 ```bash
-npx aicrew install codex
+node bin/aicrew.js install codex
 # or after global install:
 aicrew install codex
 ```
@@ -228,14 +214,7 @@ aicrew-dev
 ### MCP (config.toml)
 
 `aicrew install codex` patches `~/.codex/config.toml` with MCP server entries.
-Core: `codebase-memory-mcp`, `context-mode`, `token-optimizer-mcp`.
-
-`aicrew install` only **wires the config** — install the core servers first:
-
-```bash
-npm install -g codebase-memory-mcp   # required for graph queries
-# context-mode: no install needed — auto-downloaded via npx on first use
-```
+Install the graph server separately with `npm install -g codebase-memory-mcp@0.13.0`. Existing server entries in Codex stay in place.
 
 ### Interactive checkpoints
 
@@ -250,7 +229,7 @@ Known tool (use if available): native ask tool (e.g. `ask_human`).
 ### Install
 
 ```bash
-npx aicrew install gemini
+node bin/aicrew.js install gemini
 # or after global install:
 aicrew install gemini
 ```
@@ -296,7 +275,7 @@ Known tool (use if available): native ask tool (e.g. `ask_human`).
 Antigravity reads `~/Agents/commands/` directly.
 
 ```bash
-npx aicrew install           # populates ~/Agents/ (all platforms)
+node bin/aicrew.js install           # populates ~/Agents/ (all platforms)
 # or:
 aicrew install               # same
 ```
@@ -329,8 +308,8 @@ Known tool (use if available): native `ask` tool.
 ## All platforms at once
 
 ```bash
-npx aicrew install         # installs for all supported platforms
-npx aicrew install all     # same
+node bin/aicrew.js install         # installs for all supported platforms
+node bin/aicrew.js install all     # same
 ```
 
 ---
@@ -371,3 +350,11 @@ aicrew install codex        # re-runs codex install
 - **Complete action matrix:** [`platform-entry-points.md`](./platform-entry-points.md)
 - **Install command reference:** run `aicrew install --help` (CLI) or use the `aicrew-install` Codex skill
 - **Skills system overview:** [`../SKILLS_SYSTEM.md`](../SKILLS_SYSTEM.md)
+
+## Upgrading MCP integrations
+
+New Cursor and Codex MCP configurations register only the graph server. If the npm installer cannot fetch the graph server, use the [official v0.13.0 release](https://github.com/DeusData/codebase-memory-mcp/releases/tag/v0.13.0). The npm installer already selects the portable archive on Linux. If installing the binary by hand on a system with an older glibc, select the portable archive. The updated releases and licenses are listed in the [third-party notices](../../THIRD_PARTY_NOTICES.md). For Context Mode, use the [upstream plugin setup](https://github.com/mksglu/context-mode/blob/main/install.md) if your host supports it. The reviewed v2.2.25 npm release requires Node 24.15+.
+
+`aicrew update` preserves existing Cursor MCP files and links, including legacy links to `config/mcp/cursor.local.json`, and preserves configured Codex entries. It does not edit Claude Code's native MCP settings. To switch an older install to the current defaults, review your host's active configuration, merge the entries you want, then restart the host. Review any old `context-mode@1.x`, `token-optimizer-mcp`, archived GitHub/Postgres example, or obsolete SQLite/Playwright alias in that config.
+
+Use the current [GitHub MCP](https://github.com/github/github-mcp-server), Microsoft Playwright MCP, [Brave Search MCP](https://github.com/brave/brave-search-mcp-server), or your chosen database integration with its own documented setup. Database and GitHub examples with old package names are no longer in the Cursor template.

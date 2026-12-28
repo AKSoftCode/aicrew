@@ -36,7 +36,12 @@
     "skills/",
     "codex-skills/",
     "templates/",
-    "README.md"
+    "config/mcp/claude.json",
+    "config/mcp/codex.toml",
+    "config/mcp/cursor.json",
+    "config/mcp/cursor.optional.json",
+    "README.md",
+    "THIRD_PARTY_NOTICES.md"
   ],
   "engines": {
     "node": ">=18.0.0"

@@ -89,7 +89,7 @@ All phases share the same 11-capability token-saving stack. Full reference: `~/A
 7. **`.ai/state` checkpoints** — write/update `AI_STATE.<tool>.<session>.md` after every checkpoint.
 8. **`/compact` between phases** — run at every phase boundary to prune stale context before the next phase.
 9. **`/handoff` on tool switch** — prunes conversation to SCOUT block + state file before switching tool or model.
-10. **Optional: `context-mode` + `token-optimizer-mcp`** — session-level output shaping and cache-aware response shaping; biggest impact on sessions > 30 min.
+10. **Optional: Context Mode** — use the upstream plugin for output shaping when installed.
 11. **Caveman default output** — terse by default; `/normal` or `/lean off` for verbose. See `~/Agents/agents/caveman.md`.
 
 See full reference and rationale: `~/Agents/docs/token-foundation.md`
