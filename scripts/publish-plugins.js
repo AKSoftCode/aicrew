@@ -8,7 +8,21 @@ const portableManifest = require('../plugin.json');
 const claudeManifest = require('../.claude-plugin/plugin.json');
 
 const project = path.resolve(__dirname, '..');
-const skillNames = ['aicrew-harness', 'aicrew-team', 'aicrew-maintain'];
+const skillCatalog = {
+  'aicrew-harness': {
+    categories: ['development', 'agents'],
+    topics: ['coding-agents', 'agent-harness', 'testing'],
+  },
+  'aicrew-team': {
+    categories: ['development', 'agents', 'automation'],
+    topics: ['coding-agents', 'multi-agent', 'task-delegation', 'integration-testing'],
+  },
+  'aicrew-maintain': {
+    categories: ['development', 'research', 'automation'],
+    topics: ['agent-harness', 'agent-evaluation', 'research-monitoring'],
+  },
+};
+const skillNames = Object.keys(skillCatalog);
 const skillSource = path.join(project, 'skills');
 
 function copySkill(name, destination) {
@@ -69,12 +83,14 @@ function main() {
       help: { type: 'boolean' },
       'out-dir': { type: 'string', default: path.join(project, 'dist', 'publish') },
       'clawhub-owner': { type: 'string' },
+      'clawhub-catalog': { type: 'boolean' },
+      'clawhub-skill': { type: 'string' },
       'clawhub-dry-run': { type: 'boolean' },
       'publish-clawhub': { type: 'boolean' },
     },
   });
   if (values.help) {
-    console.log('Usage: npm run release:plugins -- [--out-dir DIR] [--clawhub-owner HANDLE] [--clawhub-dry-run | --publish-clawhub]');
+    console.log('Usage: npm run release:plugins -- [--out-dir DIR] [--clawhub-owner HANDLE] [--clawhub-dry-run | --publish-clawhub] [--clawhub-catalog] [--clawhub-skill NAME]');
     console.log('Builds plugin ZIPs locally. ClawHub publishing requires an authorized account and accepts its MIT-0 publishing terms.');
     return;
   }
@@ -82,8 +98,16 @@ function main() {
   const dryRun = values['clawhub-dry-run'];
   const publish = values['publish-clawhub'];
   const owner = values['clawhub-owner'];
+  const catalog = values['clawhub-catalog'];
+  const selectedSkill = values['clawhub-skill'];
   if (dryRun && publish) throw new Error('Choose either a ClawHub preview or a publish');
   if ((dryRun || publish) && !owner) throw new Error('Specify --clawhub-owner HANDLE');
+  if ((catalog || selectedSkill) && !dryRun && !publish) {
+    throw new Error('ClawHub catalog and skill options require a preview or publish');
+  }
+  if (selectedSkill && !Object.hasOwn(skillCatalog, selectedSkill)) {
+    throw new Error(`Choose a ClawHub skill: ${skillNames.join(', ')}`);
+  }
   if (!/^\d+\.\d+\.\d+$/.test(portableManifest.version)) {
     throw new Error('Set a release version such as 0.1.0 in plugin.json');
   }
@@ -100,6 +124,8 @@ function main() {
   const cursor = buildPlugin(output, 'cursor', '.cursor-plugin/plugin.json', {
     name, version, description, author, homepage, repository, license, keywords,
     displayName: 'AICrew',
+    category: 'developer-tools',
+    tags: ['coding-agents', 'multi-agent', 'testing'],
     logo: 'assets/aicrew-icon.png',
     skills: './skills/',
   });
@@ -115,8 +141,13 @@ function main() {
   console.log(`ClawHub skill folders: ${clawhubRoot}`);
 
   if (dryRun || publish) {
-    for (const name of skillNames) {
+    for (const name of selectedSkill ? [selectedSkill] : skillNames) {
       const args = ['skill', 'publish', path.join(clawhubRoot, name), '--owner', owner];
+      if (catalog) {
+        const { categories, topics } = skillCatalog[name];
+        args.push('--categories', categories.join(','), '--topics', topics.join(','));
+        console.log(`${name} catalog: ${categories.join(', ')} | ${topics.join(', ')}`);
+      }
       if (dryRun) args.push('--dry-run');
       execFileSync('clawhub', args, { cwd: output, stdio: 'inherit' });
     }

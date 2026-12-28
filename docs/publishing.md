@@ -19,10 +19,12 @@ Use the [ClawHub CLI](https://github.com/openclaw/clawhub/blob/main/docs/cli.md#
 ```bash
 clawhub login
 clawhub whoami
-npm run release:plugins -- --clawhub-owner YOUR_HANDLE --clawhub-dry-run
+npm run release:plugins -- --clawhub-owner YOUR_HANDLE --clawhub-dry-run --clawhub-catalog
 ```
 
-When you approve the preview, run the same command with `--publish-clawhub` in place of `--clawhub-dry-run`. This publishes each skill that has changed. ClawHub handles each skill's version independently and can hold a publication for review. If a later skill fails after an earlier one succeeds, fix the failure and rerun. The CLI skips unchanged content. ClawHub publishes submitted skills under MIT-0, so only use the publish flag if you can authorize that license for the submitted material. [ClawHub publishing rules](https://github.com/openclaw/clawhub/blob/main/docs/publishing.md)
+When you approve the preview, run the same command with `--publish-clawhub` in place of `--clawhub-dry-run`. Use `--clawhub-catalog` for first publication or a catalog metadata change. It applies categories and topics for each skill and can create a new patch version even if its files match. Routine updates can omit that flag to keep the existing catalog metadata and skip unchanged content. Use `--clawhub-skill aicrew-harness` (or another skill name) to publish or retry a single skill. ClawHub handles each skill's version independently and can hold a publication for review. ClawHub publishes submitted skills under MIT-0, so only use the publish flag if you can authorize that license for the submitted material. [ClawHub publishing rules](https://github.com/openclaw/clawhub/blob/main/docs/publishing.md)
+
+The catalog groups Harness under Development and Agents, Team under Development, Agents, and Automation, and Maintain under Development, Research, and Automation.
 
 ## Codex and ChatGPT
 
@@ -42,6 +44,10 @@ For the [public Claude directory](https://claude.ai/directory/manage), use the g
 ```
 
 After a GitHub update, refresh the marketplace and update the installed plugin. See the [Claude Code marketplace guide](https://code.claude.com/docs/en/plugin-marketplaces).
+
+## Discovery metadata
+
+The portable and Claude manifests include plugin keywords. The Cursor-native bundle also sets its Developer Tools category and tags. Final public categories and search visibility depend on the marketplace listing and review. Keep GitHub repository topics in the repository’s About settings.
 
 ## Skills CLI and skills.sh
 

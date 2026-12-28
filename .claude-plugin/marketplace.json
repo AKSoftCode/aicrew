@@ -7,7 +7,8 @@
     {
       "name": "aicrew",
       "source": "./",
-      "description": "Portable skills for scoped coding, team coordination, and harness maintenance."
+      "description": "Portable skills for scoped coding, team coordination, and harness maintenance.",
+      "category": "development"
     }
   ],
   "description": "AICrew skills for scoped coding, team coordination, and harness maintenance."

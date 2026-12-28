@@ -11,8 +11,10 @@
   "keywords": [
     "agent-skills",
     "coding-agents",
+    "agent-harness",
     "multi-agent",
-    "agent-evaluation"
+    "agent-evaluation",
+    "test-driven-development"
   ],
   "version": "0.1.0",
   "icon": "./assets/aicrew-icon.png"

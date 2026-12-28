@@ -13,8 +13,10 @@
   "keywords": [
     "agent-skills",
     "coding-agents",
+    "agent-harness",
     "multi-agent",
-    "agent-evaluation"
+    "agent-evaluation",
+    "test-driven-development"
   ],
   "extensions": {
     "com.openai": {
