@@ -84,6 +84,17 @@ Each portable skill includes instructions, a Codex skill card, and evaluation ca
 - Use `/session` and `/handoff` to capture state and resume work in another tool. [Platform entry points](skills/docs/platform-entry-points.md)
 - Run `npm test` from a checkout for the CLI smoke check.
 
+## Distribution
+
+The three portable skills are available on skills.sh. You can install them into supported hosts with the Skills CLI, or use the full toolkit's native setup above.
+
+| Channel | How publishing works |
+| --- | --- |
+| [ClawHub](https://clawhub.ai/skills/publish) | Publish each skill folder under an authenticated OpenClaw publisher account. [ClawHub CLI](https://github.com/openclaw/clawhub/blob/main/docs/cli.md) |
+| [Codex and ChatGPT](https://developers.openai.com/plugins/deploy/submission) | Package the skills as a plugin ZIP. Public distribution requires a verified publisher and review. |
+| [Cursor](https://cursor.com/marketplace/publish) | Package the skills with a Cursor plugin manifest and submit to the Cursor Marketplace. |
+| [Claude](https://claude.ai/directory/manage) | Submit a plugin to the public Claude directory, or distribute through a [Claude Code marketplace](https://code.claude.com/docs/en/plugin-marketplaces) you manage. |
+
 ## License and credits
 
 AICrew is released under the MIT license. Project credits and runtime notices are documented separately. [License](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Design influences](skills/docs/guardrails-taxonomy.md)
