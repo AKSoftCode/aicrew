@@ -44,7 +44,8 @@
   "dependencies": {},
   "devDependencies": {},
   "scripts": {
-    "test": "node bin/aicrew.js --version"
+    "test": "node bin/aicrew.js --version",
+    "release:plugins": "node scripts/publish-plugins.js"
   },
   "repository": {
     "type": "git",

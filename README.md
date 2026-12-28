@@ -86,7 +86,13 @@ Each portable skill includes instructions, a Codex skill card, and evaluation ca
 
 ## Distribution
 
-The Skills CLI installs all three portable skills directly from GitHub. The skills.sh directory may show an unavailable page for this repository. Use the install commands above or the source links in the skill table.
+The Skills CLI installs all three portable skills directly from GitHub. The skills.sh directory may show an unavailable page for this repository. Use the install commands above or the source links in the skill table. Build release packages with `npm run release:plugins`. [Publishing and updates](docs/publishing.md)
+
+Claude Code can also install the portable skills from the AICrew marketplace:
+
+```text
+/plugin install aicrew --marketplace AKSoftCode/aicrew
+```
 
 | Channel | How publishing works |
 | --- | --- |

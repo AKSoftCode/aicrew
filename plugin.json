@@ -1,0 +1,37 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "aicrew",
+  "version": "0.1.0",
+  "description": "Reusable workflows to implement scoped changes, coordinate coding teams, and evaluate harness improvements.",
+  "author": {
+    "name": "AKSoftCode",
+    "url": "https://github.com/AKSoftCode"
+  },
+  "homepage": "https://github.com/AKSoftCode/aicrew",
+  "repository": "https://github.com/AKSoftCode/aicrew",
+  "license": "MIT",
+  "keywords": [
+    "agent-skills",
+    "coding-agents",
+    "multi-agent",
+    "agent-evaluation"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "AICrew",
+        "shortDescription": "Coding workflows, team coordination, and evals",
+        "longDescription": "Use AICrew to implement and verify scoped changes, coordinate independent coding roles, or research and evaluate harness improvements against project preferences.",
+        "developerName": "AKSoftCode",
+        "websiteURL": "https://github.com/AKSoftCode/aicrew",
+        "defaultPrompt": [
+          "Use AICrew Harness to implement a scoped change and run its checks.",
+          "Use AICrew Team to coordinate a migration and verify the integrated result."
+        ],
+        "brandColor": "#7C3AED",
+        "logo": "./assets/aicrew-icon.png",
+        "composerIcon": "./assets/aicrew-icon.png"
+      }
+    }
+  }
+}

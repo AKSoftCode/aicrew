@@ -1,0 +1,14 @@
+{
+  "name": "aicrew-marketplace",
+  "owner": {
+    "name": "AKSoftCode"
+  },
+  "plugins": [
+    {
+      "name": "aicrew",
+      "source": "./",
+      "description": "Portable skills for scoped coding, team coordination, and harness maintenance."
+    }
+  ],
+  "description": "AICrew skills for scoped coding, team coordination, and harness maintenance."
+}

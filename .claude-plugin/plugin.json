@@ -1,0 +1,19 @@
+{
+  "name": "aicrew",
+  "description": "Portable skills for scoped coding, team coordination, and harness maintenance.",
+  "author": {
+    "name": "AKSoftCode",
+    "url": "https://github.com/AKSoftCode"
+  },
+  "homepage": "https://github.com/AKSoftCode/aicrew",
+  "repository": "https://github.com/AKSoftCode/aicrew",
+  "license": "MIT",
+  "keywords": [
+    "agent-skills",
+    "coding-agents",
+    "multi-agent",
+    "agent-evaluation"
+  ],
+  "version": "0.1.0",
+  "icon": "./assets/aicrew-icon.png"
+}

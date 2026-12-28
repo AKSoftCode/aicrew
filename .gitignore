@@ -5,3 +5,5 @@ node_modules/
 .env
 config/mcp/cursor.local.json
 .ai/reports/
+
+/dist/publish/
