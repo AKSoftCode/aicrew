@@ -66,6 +66,7 @@ The first two paths are for Claude Code. The third is for Codex. Open your codin
 | **Health check** | `/harness-audit` | `aicrew-harness-audit` |
 | **Name session** | `/session` | `aicrew-session` |
 | **Cross-tool handoff** | `/handoff` | `aicrew-handoff` |
+| **Research harness improvements** | `/maintain` in Claude Code, or install `aicrew-maintain` via Skills CLI | `aicrew-maintain` |
 | **Benchmark token savings** | `/benchmark` | `aicrew-benchmark` |
 
 > **Output style:** Terse by default (caveman). Use `/lean off` (aka `/normal`) to restore verbose. Use `/lean on` to re-enable / amplify terse.

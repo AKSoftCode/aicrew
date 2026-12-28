@@ -68,6 +68,14 @@ $aicrew-team Migrate both API clients to the new response schema. Preserve compa
 
 Give the lead your goal, constraints, and how to verify success. In this example, the lead settles the shared schema first, can assign the clients to separate builders when ownership is clear, then runs both suites on the integrated result. The lead uses Scout, Designer, Builder, Verifier, and Reviewer as needed. Hosts with native subagents can delegate when permitted. Other hosts run the roles in the active session. [Platform entry points](skills/docs/platform-entry-points.md) · [Research and evaluation protocol](skills/aicrew-team/references/research.md)
 
+## Customize harness maintenance
+
+```bash
+npx skills add AKSoftCode/aicrew --skill aicrew-maintain
+```
+
+Run `/maintain` in Claude Code after an AICrew install, or select `aicrew-maintain` in your skill picker. Ask it to create `.ai/maintenance.md`, or copy the [maintenance defaults](skills/aicrew-maintain/references/maintenance.md) into your project. Set your own sources, priorities, eval budget, quality gate, and report destination. Use the same skill in your preferred scheduler at a cadence you choose. Each run proposes improvements with evidence for review.
+
 ## Evaluate harness changes
 
 Use the [paired eval runner](evals/README.md) from a checkout to compare task completion, regressions, scope, and model-reported usage across two harness versions.
