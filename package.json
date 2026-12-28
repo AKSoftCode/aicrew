@@ -49,7 +49,7 @@
   "dependencies": {},
   "devDependencies": {},
   "scripts": {
-    "test": "node bin/aicrew.js --version",
+    "test": "node bin/aicrew.js --version && node test/mcp-install.test.js",
     "release:plugins": "node scripts/publish-plugins.js"
   },
   "repository": {

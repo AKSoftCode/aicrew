@@ -294,11 +294,11 @@ function showStatus() {
   // ── Cursor
   console.log('\nCursor:');
   try {
-    const stat = fs.lstatSync(cursorMcpLink);
-    const linked = stat.isSymbolicLink();
-    console.log(linked
-      ? ok(`~/.cursor/mcp.json — MCP config present`)
-      : ok(`~/.cursor/mcp.json — exists (not a symlink)`));
+    fs.lstatSync(cursorMcpLink);
+    const config = fs.statSync(cursorMcpLink, { throwIfNoEntry: false });
+    console.log(config?.isFile()
+      ? ok('~/.cursor/mcp.json — MCP config present')
+      : warn('~/.cursor/mcp.json — unreadable (check the existing file or link)'));
   } catch (_) {
     console.log(warn('~/.cursor/mcp.json — not configured (run `aicrew install cursor`)'));
   }

@@ -82,7 +82,7 @@ Each portable skill includes instructions, a Codex skill card, and evaluation ca
 
 - Use [project overrides](skills/SKILLS_SYSTEM.md) to share repository-specific agent instructions.
 - Use `/session` and `/handoff` to capture state and resume work in another tool. [Platform entry points](skills/docs/platform-entry-points.md)
-- Run `npm test` from a checkout for the CLI smoke check.
+- Run `npm test` from a checkout to check CLI startup, packaged MCP templates, and install and update behavior.
 
 ## Distribution
 

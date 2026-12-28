@@ -59,15 +59,21 @@ function registerPreToolUseHook(settingsPath, scriptPath, scriptBasename, matche
 }
 
 // Merge MCP server entries from a TOML snippet into ~/.codex/config.toml.
-// Only adds entries whose [mcp_servers.X] header is not already present.
+// Preserve configured servers and unreadable links.
 function registerCodexMcpServers(codexConfigPath, mcpTomlSnippetPath) {
   if (!fs.existsSync(mcpTomlSnippetPath)) {
     console.log(`  ⚠  Missing MCP snippet: ${mcpTomlSnippetPath}`);
     return;
   }
 
+  const configExists = fs.existsSync(codexConfigPath);
+  if (!configExists && fs.lstatSync(codexConfigPath, { throwIfNoEntry: false })?.isSymbolicLink()) {
+    console.log(`  ⚠  Unreadable Codex config: ${codexConfigPath} (repair the existing link before merging MCP settings)`);
+    return;
+  }
+
   const snippet = fs.readFileSync(mcpTomlSnippetPath, 'utf8');
-  let config = fs.existsSync(codexConfigPath)
+  let config = configExists
     ? fs.readFileSync(codexConfigPath, 'utf8')
     : '';
 
