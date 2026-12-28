@@ -18,9 +18,9 @@ Open your coding tool, select **AICrew Harness**, and give it a task such as “
 
 | Skill | Use it for |
 | --- | --- |
-| [AICrew Harness](https://skills.sh/aksoftcode/aicrew/aicrew-harness) | Inspect, edit, and verify a scoped change. |
-| [AICrew Team](https://skills.sh/aksoftcode/aicrew/aicrew-team) | Coordinate independent work and test the combined result. |
-| [AICrew Maintain](https://skills.sh/aksoftcode/aicrew/aicrew-maintain) | Research, test, and propose harness improvements. |
+| [AICrew Harness](skills/aicrew-harness/SKILL.md) | Inspect, edit, and verify a scoped change. |
+| [AICrew Team](skills/aicrew-team/SKILL.md) | Coordinate independent work and test the combined result. |
+| [AICrew Maintain](skills/aicrew-maintain/SKILL.md) | Research, test, and propose harness improvements. |
 
 Run `npx skills add AKSoftCode/aicrew --list` to see the available skills. Use `--skill aicrew-team` or `--skill aicrew-maintain` to install either of those skills.
 
@@ -86,7 +86,7 @@ Each portable skill includes instructions, a Codex skill card, and evaluation ca
 
 ## Distribution
 
-The three portable skills are available on skills.sh. You can install them into supported hosts with the Skills CLI, or use the full toolkit's native setup above.
+The Skills CLI installs all three portable skills directly from GitHub. The skills.sh directory may show an unavailable page for this repository. Use the install commands above or the source links in the skill table.
 
 | Channel | How publishing works |
 | --- | --- |
