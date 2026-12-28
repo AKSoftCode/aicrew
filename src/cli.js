@@ -197,14 +197,15 @@ AFTER INSTALL
   Claude Code — daily slash commands:
     /dev             — full development pipeline (bug fix, feature, refactor)
     /fix             — fast bug fix (3 questions, no ceremony)
-    /quick           — Scout → Act (graph-first, Karpathy guardrails)
+    /quick           — Inspect, edit, and verify a scoped change
+    /team            — Coordinate independent work and verify integration
     /conclude        — save session learnings to memory
     /brainstorm  /handoff  /session  /lean   (/normal = /lean off)
     Maintenance (rare): /update-skills  /harness-audit  /benchmark
     Setup actions (install/update/status/agent-kit/cursor-plugin) are CLI commands above.
 
   Codex — skill names:
-    aicrew-dev, aicrew-fix, aicrew-quick, aicrew-conclude, aicrew-harness-audit
+    aicrew-dev, aicrew-fix, aicrew-quick, aicrew-team, aicrew-conclude, aicrew-harness-audit
     aicrew-update-skills, brainstorm, lean
     aicrew-install, aicrew-update, aicrew-status, aicrew-session, aicrew-handoff
 

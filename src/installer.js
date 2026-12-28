@@ -85,7 +85,7 @@ function installClaude() {
     : 0;
 
   console.log('\n=== Claude Code install complete ===');
-  console.log(`Slash commands available (${cmdCount}): /dev /fix /quick /conclude`);
+  console.log(`Slash commands available (${cmdCount}): /dev /fix /quick /team /conclude`);
   console.log('  /brainstorm /session /handoff /lean   (/normal = /lean off)');
   console.log('  Maintenance (rare): /update-skills /harness-audit /benchmark');
   console.log('\nMCP config wired — install server binaries if not already done:');
@@ -124,7 +124,7 @@ function installCursor() {
   console.log('  2. Fill in real API keys in: config/mcp/cursor.local.json');
   console.log('  3. Run `aicrew agent-kit init ./agent-kit` to set up shared Cursor rules');
   console.log('  4. Run `aicrew cursor-plugin init` to scaffold multi-tool terminal panel');
-  console.log('\nSlash commands (/dev, /fix, /quick, etc.) available via Cursor\'s Claude integration.');
+  console.log('\nSlash commands (/dev, /fix, /quick, /team, etc.) available via Cursor\'s Claude integration.');
   console.log('Agents reference ~/Agents/ rules automatically.');
 }
 
@@ -148,6 +148,12 @@ function installCodex() {
     console.log(`  ⚠  Missing source:    ${CODEX_SKILLS_PACKAGE_DIR}`);
   }
 
+  // Share the portable team skill with both Codex and Skills CLI installs.
+  const teamSkillSource = path.join(SKILLS_PACKAGE_DIR, 'aicrew-team');
+  const teamSkillTarget = path.join(CODEX_SKILLS_TARGET_DIR, 'aicrew-team');
+  mkdirp(teamSkillTarget);
+  mergeSkills(teamSkillSource, teamSkillTarget, CODEX_SKILLS_TARGET_DIR);
+
   // Codex MCP via config.toml
   console.log('\nMCP servers (~/.codex/config.toml):');
   registerCodexMcpServers(CODEX_CONFIG_FILE, path.join(MCP_CONFIG_DIR, 'codex.toml'));
@@ -157,7 +163,7 @@ function installCodex() {
     : 0;
 
   console.log('\n=== Codex install complete ===');
-  console.log(`Skills available (${skillCount}): aicrew-dev, aicrew-fix, aicrew-quick, aicrew-conclude`);
+  console.log(`Skills available (${skillCount}): aicrew-dev, aicrew-fix, aicrew-quick, aicrew-team, aicrew-conclude`);
   console.log('  aicrew-update-skills, aicrew-harness-audit, aicrew-benchmark, brainstorm, lean');
   console.log('  aicrew-install, aicrew-update, aicrew-status, aicrew-session, aicrew-handoff');
   console.log('\nMCP config patched — install server binary if not already done:');
@@ -181,7 +187,7 @@ function installGemini() {
   console.log('');
   console.log('  Option A — if your Gemini CLI supports a commands path config:');
   console.log('    Point it to ~/Agents/commands/');
-  console.log('    Slash commands (/dev, /fix, /quick, etc.) will be available.');
+  console.log('    Slash commands (/dev, /fix, /quick, /team, etc.) will be available.');
   console.log('');
   console.log('  Option B — reference commands directly:');
   console.log('    Paste contents of ~/Agents/commands/dev.md as a system prompt.');
@@ -257,7 +263,7 @@ function install() {
 
   console.log('\n=== Install complete ===');
   console.log(`Commands available: ${cmdCount}`);
-  console.log('\nClaude Code:   /dev  /fix  /quick  /conclude  /brainstorm');
+  console.log('\nClaude Code:   /dev  /fix  /quick  /team  /conclude  /brainstorm');
   console.log('               /session  /handoff  /lean   (/normal = /lean off)');
   console.log('               Maintenance (rare): /update-skills  /harness-audit  /benchmark');
   console.log('\nCodex:         aicrew-dev  aicrew-fix  aicrew-quick  aicrew-conclude');

@@ -28,6 +28,7 @@ All platforms consume from there — via symlinks, merged copies, or config refe
 |--------|-----|-------------|--------|-------|----------------------|
 | **Full dev pipeline** | — | `/dev` | `/dev` | `aicrew-dev` | `/dev` |
 | **Fast bug fix** | — | `/fix` | `/fix` | `aicrew-fix` | `/fix` |
+| **Team coordination** | — | `/team` | `/team` via Claude integration, or `aicrew-team` skill | `aicrew-team` | Install `aicrew-team` via Skills CLI on supported hosts |
 | **Scout → Act** | — | `/quick` | `/quick` | `aicrew-quick` | `/quick` |
 | **Design brainstorm** | — | `/brainstorm` | `/brainstorm` | `brainstorm` | `/brainstorm` |
 
@@ -43,6 +44,18 @@ All platforms consume from there — via symlinks, merged copies, or config refe
 | **Scaffold cursor plugin** | `aicrew cursor-plugin init` | — | `aicrew-cursor-plugin` |
 
 > Setup actions have no Claude/Cursor slash command — they are CLI or Codex skills only.
+
+### Verify the team install
+
+In a shell, check the files for the platform you installed:
+
+```bash
+test -r "$HOME/.claude/commands/team.md"
+test -r "$HOME/Agents/aicrew-team/SKILL.md"
+test -r "$HOME/.codex/skills/aicrew-team/SKILL.md"
+```
+
+The first two paths are for Claude Code. The third is for Codex. Open your coding project in the host after installation and use the [team examples](../../README.md#use-in-your-coding-project). A portable Skills CLI install can expose `aicrew-team` through the host's skill picker.
 
 ## Utilities (optional)
 
@@ -97,7 +110,7 @@ All platforms consume from there — via symlinks, merged copies, or config refe
 
 ## Interactive checkpoint platform matrix
 
-All commands use mandatory stop-and-wait checkpoints. At each checkpoint, use your platform's native interactive ask/question tool to pause and collect the user's answer. If no such tool is available, end your turn and wait for the user — never fabricate or assume the answer.
+`/dev` and `/fix` use mandatory stop-and-wait checkpoints. At each checkpoint, use your platform's native interactive ask/question tool to pause and collect the user's answer. If no such tool is available, end your turn and wait for the user — never fabricate or assume the answer.
 
 Known tools by platform (use if available):
 

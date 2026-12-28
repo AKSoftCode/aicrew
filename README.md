@@ -14,7 +14,7 @@ One command set and one source of truth across every major AI coding tool — in
 ```bash
 npx aicrew status                # no install — shows what you'd get
 npx aicrew install               # all platforms
-npx aicrew install claude|cursor|codex|gemini   # one platform
+npx aicrew install codex         # one platform (claude, cursor, codex, or gemini)
 npx aicrew doctor                # verify MCP server binaries are reachable
 ```
 
@@ -33,6 +33,45 @@ npx skills add AKSoftCode/aicrew --skill aicrew-harness
 
 The [AICrew Harness skill](skills/aicrew-harness/SKILL.md) provides a short inspect, edit, and verify workflow for coding agents that support Agent Skills. It works with repository instructions and the agent's existing tools. Use the AICrew CLI above for platform commands, hooks, and MCP setup. The current Skills CLI requires Node.js 22.20 or newer.
 
+## Run an agent team
+
+### Install from this checkout
+
+From the root of your AICrew checkout, run the installer for your host:
+
+```bash
+node bin/aicrew.js install claude
+node bin/aicrew.js install codex
+```
+
+For an existing installation, the same commands add the team files while preserving local customizations. To install only the portable skill into another project, run this from that project:
+
+```bash
+npx skills add /absolute/path/to/aicrew --skill aicrew-team
+```
+
+The standalone Skills CLI route requires Node.js 22.20 or newer. To install the team skill from the public repository, run `npx skills add AKSoftCode/aicrew --skill aicrew-team`.
+
+### Use in your coding project
+
+In Claude Code, run:
+
+```text
+/team Migrate both API clients to the new response schema. Preserve compatibility and run both client suites.
+```
+
+In Codex, select the `aicrew-team` skill, or enter:
+
+```text
+$aicrew-team Migrate both API clients to the new response schema. Preserve compatibility and run both client suites.
+```
+
+Give the lead your goal, constraints, and how to verify success. In this example, the lead settles the shared schema first, can assign the clients to separate builders when ownership is clear, then runs both suites on the integrated result. The lead uses Scout, Designer, Builder, Verifier, and Reviewer as needed. Hosts with native subagents can delegate when permitted. Other hosts run the roles in the active session. [Platform entry points](skills/docs/platform-entry-points.md) · [Research and evaluation protocol](skills/aicrew-team/references/research.md)
+
+## Evaluate harness changes
+
+Use the [paired eval runner](evals/README.md) from a checkout to compare task completion, regressions, scope, and model-reported usage across two harness versions.
+
 ## Demo
 
 ![~50s demo: install check, phase gates for /dev /fix /quick, live token benchmark](assets/demo.gif)
@@ -41,7 +80,7 @@ Terminal walkthrough: status + doctor, slash-command help, phase-by-phase gates 
 
 ---
 
-## The three commands you actually use
+## Choose a workflow
 
 ### `/dev` — full pipeline
 
@@ -84,6 +123,7 @@ Codex: `aicrew-quick`
 | New feature, refactor, or anything needing a design spec | `/dev` |
 | Bug fix — you know what's broken | `/fix` |
 | Small scoped task — rename, tweak, quick addition | `/quick` |
+| Multi-part work that benefits from delegation or independent verification | [`/team`](#run-an-agent-team) |
 
 **How discovery works:** Start with named files, a targeted symbol search, or a graph query when it answers a specific call-chain question. Before editing, confirm the relevant paths and behavior against the checkout. [Scout → Verify → Act](docs/pipeline-overview.md#scout--verify--act).
 
