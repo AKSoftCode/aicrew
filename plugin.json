@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "aicrew",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Reusable workflows to implement scoped changes, coordinate coding teams, and evaluate harness improvements.",
   "author": {
     "name": "AKSoftCode",

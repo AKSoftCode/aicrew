@@ -2,7 +2,7 @@
 
 AICrew gives your AI coding tool repeatable workflows for small edits, bug fixes, larger features, and team work. Pick a workflow, give it a goal, and check the result against your project's tests.
 
-[MIT license](LICENSE) · [Platform setup](skills/docs/install-by-platform.md) · [Watch the demo](assets/demo.gif)
+[MIT license](LICENSE) · [Get a release](https://github.com/AKSoftCode/aicrew/releases/latest) · [Platform setup](skills/docs/install-by-platform.md) · [Watch the demo](assets/demo.gif)
 
 ## Quick start
 
@@ -70,7 +70,7 @@ The lead can settle the shared contract first, delegate separate work when the h
 
 Run `/maintain` in Claude Code or select **AICrew Maintain** in your skill picker. Ask it to create `.ai/maintenance.md`, or copy the [maintenance defaults](skills/aicrew-maintain/references/maintenance.md) into that path.
 
-Choose your research sources, priorities, evaluation budget, and report destination. Run the skill whenever you want or call it from your own scheduler. Each run looks for a relevant improvement and prepares a proposal for review when the evidence supports it. [Scheduler setup](skills/aicrew-maintain/references/maintenance.md#run-on-a-schedule)
+Choose your research sources, priorities, evaluation budget, and report destination. Run the skill whenever you want or call it from your own scheduler. Each run looks for a relevant improvement and prepares a proposal for review when the evidence supports it. [Worked Maintain example](docs/maintain-node18-pilot.md) [Scheduler setup](skills/aicrew-maintain/references/maintenance.md#run-on-a-schedule)
 
 ## Evaluate harness changes
 

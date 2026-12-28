@@ -4,13 +4,13 @@ The source for all channels is the three portable skills in `skills/`. Update th
 
 ## Build the release files
 
-Requirements are Node.js 18 or newer and the `zip` command. Set the same release version in `plugin.json` and `.claude-plugin/plugin.json`, then run:
+Requirements are Node.js 18 or newer and the `zip` command. Set the same release version in `package.json`, `plugin.json`, and `.claude-plugin/plugin.json`, then run:
 
 ```bash
 npm run release:plugins
 ```
 
-The script prints a new build folder under `dist/publish/`. It stages the three skills with their runtime references and builds the Codex/ChatGPT, Cursor, and Claude ZIPs. It leaves the source checkout untouched. Keep the build output for the version you submit so you can reproduce or inspect it. The standalone skill eval definitions remain in GitHub.
+The script prints a new build folder under `dist/publish/`. It stages the three skills with their runtime references and builds the Codex/ChatGPT, Cursor, and Claude ZIPs. It leaves the source checkout untouched. Keep the build output for the version you submit so you can reproduce or inspect it. The standalone skill eval definitions remain in GitHub. For a GitHub release, build from the revision the tag will point to and attach a SHA-256 checksum file for the exact ZIPs you upload.
 
 ## ClawHub
 

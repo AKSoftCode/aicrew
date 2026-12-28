@@ -16,6 +16,6 @@
     "agent-evaluation",
     "test-driven-development"
   ],
-  "version": "0.1.0",
+  "version": "0.1.1",
   "icon": "./assets/aicrew-icon.png"
 }

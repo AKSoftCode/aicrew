@@ -3,7 +3,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { execFileSync } = require('node:child_process');
-const { parseArgs } = require('node:util');
+const packageManifest = require('../package.json');
 const portableManifest = require('../plugin.json');
 const claudeManifest = require('../.claude-plugin/plugin.json');
 
@@ -77,18 +77,33 @@ See the [source and usage guide](${portableManifest.homepage}).
   return archive;
 }
 
+function parseReleaseArgs(args) {
+  const values = { 'out-dir': path.join(project, 'dist', 'publish') };
+  const flags = new Set(['--help', '--clawhub-catalog', '--clawhub-dry-run', '--publish-clawhub']);
+  const options = new Set(['--out-dir', '--clawhub-owner', '--clawhub-skill']);
+
+  for (let index = 0; index < args.length; index++) {
+    const argument = args[index];
+    const equals = argument.indexOf('=');
+    const option = equals < 0 ? argument : argument.slice(0, equals);
+    if (flags.has(argument)) {
+      values[argument.slice(2)] = true;
+    } else if (options.has(option)) {
+      const value = equals < 0 ? args[++index] : argument.slice(equals + 1);
+      if (!value || (equals < 0 && value.startsWith('-'))) {
+        throw new Error(`Missing value for ${option}`);
+      }
+      values[option.slice(2)] = value;
+    } else {
+      throw new Error(`Unknown argument: ${argument}`);
+    }
+  }
+
+  return values;
+}
+
 function main() {
-  const { values } = parseArgs({
-    options: {
-      help: { type: 'boolean' },
-      'out-dir': { type: 'string', default: path.join(project, 'dist', 'publish') },
-      'clawhub-owner': { type: 'string' },
-      'clawhub-catalog': { type: 'boolean' },
-      'clawhub-skill': { type: 'string' },
-      'clawhub-dry-run': { type: 'boolean' },
-      'publish-clawhub': { type: 'boolean' },
-    },
-  });
+  const values = parseReleaseArgs(process.argv.slice(2));
   if (values.help) {
     console.log('Usage: npm run release:plugins -- [--out-dir DIR] [--clawhub-owner HANDLE] [--clawhub-dry-run | --publish-clawhub] [--clawhub-catalog] [--clawhub-skill NAME]');
     console.log('Builds plugin ZIPs locally. ClawHub publishing requires an authorized account and accepts its MIT-0 publishing terms.');
@@ -112,8 +127,8 @@ function main() {
     throw new Error('Set a release version such as 0.1.0 in plugin.json');
   }
 
-  if (claudeManifest.version !== portableManifest.version) {
-    throw new Error('Keep the versions in plugin.json and .claude-plugin/plugin.json in sync');
+  if ([claudeManifest.version, packageManifest.version].some(version => version !== portableManifest.version)) {
+    throw new Error('Keep the versions in package.json, plugin.json, and .claude-plugin/plugin.json in sync');
   }
 
   const outputRoot = path.resolve(values['out-dir']);

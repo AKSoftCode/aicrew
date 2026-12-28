@@ -10,10 +10,15 @@ const project = path.join(__dirname, '..');
 const cli = path.join(project, 'bin', 'aicrew.js');
 const configTemplates = ['claude.json', 'codex.toml', 'cursor.json', 'cursor.optional.json'];
 
-async function temporaryDirectory(t) {
-  const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'aicrew-test-'));
-  t.after(() => fs.rm(directory, { recursive: true, force: true }));
-  return directory;
+function testInTemp(name, options, runTest) {
+  test(name, options, async () => {
+    const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'aicrew-test-'));
+    try {
+      await runTest(directory);
+    } finally {
+      await fs.rm(directory, { recursive: true, force: true });
+    }
+  });
 }
 
 async function run(command, args, cwd, env = process.env) {
@@ -38,8 +43,7 @@ function runCli(userDirectory, ...args) {
   return run(process.execPath, [cli, ...args], userDirectory, { ...process.env, HOME: userDirectory });
 }
 
-test('npm package includes public MCP templates and excludes the local Cursor config', async t => {
-  const directory = await temporaryDirectory(t);
+testInTemp('npm package includes public MCP templates and excludes the local Cursor config', {}, async directory => {
   const templates = path.join(directory, 'config', 'mcp');
   await fs.mkdir(templates, { recursive: true });
   await fs.copyFile(path.join(project, 'package.json'), path.join(directory, 'package.json'));
@@ -58,8 +62,7 @@ test('npm package includes public MCP templates and excludes the local Cursor co
   assert.ok(!packed.has('config/mcp/cursor.local.json'));
 });
 
-test('Cursor update preserves the existing config and backup', async t => {
-  const home = await temporaryDirectory(t);
+testInTemp('Cursor update preserves the existing config and backup', {}, async home => {
   const cursor = path.join(home, '.cursor');
   await fs.mkdir(cursor);
   const config = path.join(cursor, 'mcp.json');
@@ -74,8 +77,7 @@ test('Cursor update preserves the existing config and backup', async t => {
   assert.equal(await fs.readFile(backup, 'utf8'), 'previous backup\n');
 });
 
-test('Codex update preserves existing supported TOML declarations', async t => {
-  const home = await temporaryDirectory(t);
+testInTemp('Codex update preserves existing supported TOML declarations', {}, async home => {
   const codex = path.join(home, '.codex');
   await fs.mkdir(codex);
   const config = path.join(codex, 'config.toml');
@@ -93,8 +95,7 @@ test('Codex update preserves existing supported TOML declarations', async t => {
   }
 });
 
-test('fresh all-platform install seeds MCP config and portable Codex skills', async t => {
-  const home = await temporaryDirectory(t);
+testInTemp('fresh all-platform install seeds MCP config and portable Codex skills', {}, async home => {
   await runCli(home, 'install', 'all');
   const cursor = path.join(home, '.cursor', 'mcp.json');
   assert.deepEqual(JSON.parse(await fs.readFile(cursor, 'utf8')), require('../config/mcp/cursor.json'));
@@ -106,8 +107,7 @@ test('fresh all-platform install seeds MCP config and portable Codex skills', as
   }
 });
 
-test('status reports a dangling Cursor config link as unreadable', { skip: process.platform === 'win32' }, async t => {
-  const home = await temporaryDirectory(t);
+testInTemp('status reports a dangling Cursor config link as unreadable', { skip: process.platform === 'win32' }, async home => {
   const cursor = path.join(home, '.cursor');
   await fs.mkdir(cursor);
   const config = path.join(cursor, 'mcp.json');
@@ -119,8 +119,7 @@ test('status reports a dangling Cursor config link as unreadable', { skip: proce
   assert.match(stdout, /mcp\.json — unreadable/);
 });
 
-test('Codex update preserves a dangling config link without creating its target', { skip: process.platform === 'win32' }, async t => {
-  const home = await temporaryDirectory(t);
+testInTemp('Codex update preserves a dangling config link without creating its target', { skip: process.platform === 'win32' }, async home => {
   const codex = path.join(home, '.codex');
   await fs.mkdir(codex);
   const config = path.join(codex, 'config.toml');

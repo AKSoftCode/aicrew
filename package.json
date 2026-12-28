@@ -1,6 +1,6 @@
 {
   "name": "aicrew",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "TDD-first AI development pipeline for Claude Code, Cursor, Codex, Gemini CLI, and Antigravity.",
   "keywords": [
     "agent-skills",
