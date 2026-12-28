@@ -65,14 +65,14 @@ Source: [`skills/commands/fix.md`](../skills/commands/fix.md)
 
 ## `/quick` — Scout → Act
 
-Two phases with minimal pipeline overhead. Scout is always first; Act runs only after Scout is confirmed.
+Two phases with minimal pipeline overhead.
 
-| Phase | Name | Gate |
-|------:|------|------|
-| 1 | Scout | Graph-first discovery; emit fixed `SCOUT:` schema; user confirms before Act |
-| 2 | Act | Karpathy guardrails; surgical implementation of Scout `Next action`; targeted tests when relevant |
+| Phase | Name | Action |
+|------:|------|--------|
+| 1 | Scout | Use named files, targeted search, or an available graph tool. Verify scope against the checkout. |
+| 2 | Act | Make the scoped change, inspect the diff, and run the relevant checks after the final edit. |
 
-**Two-model routing:** Scout on `haiku`/`mini`; Act on `sonnet`/`opus`. After Scout accepted, pass only the `SCOUT:` block + original goal — not full conversation.
+The agent proceeds on clear, reversible work. It pauses for a decision when ambiguity materially affects the result, scope needs to expand, or approval is required. A separately delegated Scout uses the existing `SCOUT:` schema.
 
 Escalate to `/fix` for bugs needing TDD + security; to `/dev` for design spec, brainstorm, or infra changes.
 
@@ -121,7 +121,7 @@ Run `aicrew benchmark --report` for repo-specific estimates (writes `.ai/reports
 
 ## Scout → Verify → Act
 
-Three steps before implementation — same pattern across `/quick`, `/dev`, and `/fix`:
+Use the following structured handoff for delegated Scout passes. For routine `/quick` tasks, discovery and verification happen in the active session:
 
 1. **Scout** — cheap pass: graph query (`codebase-memory-mcp`) plus targeted diff/tree reads; emit a fixed `SCOUT:` block (~1–2 K) from [`context-scout`](../skills/agents/context-scout.md). Goal, verbatim constraints, relevant files, call chain, next action, risks.
 2. **Verify** — orchestrator or user confirms paths exist, constraints are copied verbatim (not paraphrased), and required schema fields are present. Reject → re-scout; do not Act on a bad map.
@@ -133,7 +133,7 @@ User goal → Scout (graph ~500 tok + reads) → Verify gate → Act (SCOUT bloc
 
 | Command | When Scout runs |
 |---------|-----------------|
-| `/quick` | Phase 1 — always, before any Act edit |
+| `/quick` | Phase 1 — targeted discovery in the active session by default |
 | `/dev` | Phase 1 Research — before broad Glob/Grep/Read |
 | `/fix` | Phase 1 Bug Analysis — before bug-analyst deep dive |
 

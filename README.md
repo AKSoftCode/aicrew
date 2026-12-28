@@ -24,6 +24,15 @@ npx aicrew doctor                # verify MCP server binaries are reachable
 
 ---
 
+## Install the standalone skill with skills.sh
+
+```bash
+npx skills add AKSoftCode/aicrew --list
+npx skills add AKSoftCode/aicrew --skill aicrew-harness
+```
+
+The [AICrew Harness skill](skills/aicrew-harness/SKILL.md) provides a short inspect, edit, and verify workflow for coding agents that support Agent Skills. It works with repository instructions and the agent's existing tools. Use the AICrew CLI above for platform commands, hooks, and MCP setup. The current Skills CLI requires Node.js 22.20 or newer.
+
 ## Demo
 
 ![~50s demo: install check, phase gates for /dev /fix /quick, live token benchmark](assets/demo.gif)
@@ -58,9 +67,9 @@ Codex: `aicrew-dev`
 
 Codex: `aicrew-fix`
 
-### `/quick` — scoped task, lowest tokens
+### `/quick` — scoped task, lightweight workflow
 
-Scout → Act. A cheap model (`context-scout`) runs graph-first discovery (graph query ~500 tok; Scout pass may also use targeted diff/tree reads) and emits a fixed `SCOUT:` schema (~1–2 K); the main model acts from that block only — no pipeline overhead.
+Scout → Act. Inspect the relevant code in the current session, verify the scope, then make and test the change. A separate Scout is available when delegated discovery is worthwhile.
 
 > Use when: a rename, a tweak, or a small well-defined addition.
 
@@ -76,7 +85,7 @@ Codex: `aicrew-quick`
 | Bug fix — you know what's broken | `/fix` |
 | Small scoped task — rename, tweak, quick addition | `/quick` |
 
-**How discovery works:** A cheap discovery pass (Scout) maps the repo via graph + targeted reads and writes a ~1–2 K `SCOUT:` summary. The main model verifies paths and constraints, then implements from that summary—not full grep dumps. aicrew defines Scout vs Act roles; your tool (Cursor, Claude Code, Codex, etc.) picks the models. [Scout → Verify → Act](docs/pipeline-overview.md#scout--verify--act) and [model routing](docs/pipeline-overview.md#model-routing) in [pipeline-overview.md](docs/pipeline-overview.md).
+**How discovery works:** Start with named files, a targeted symbol search, or a graph query when it answers a specific call-chain question. Before editing, confirm the relevant paths and behavior against the checkout. [Scout → Verify → Act](docs/pipeline-overview.md#scout--verify--act).
 
 <details>
 <summary>Why aicrew (pipelines, benefits, token savings)</summary>
@@ -213,7 +222,7 @@ What `install` does: copies packaged skills into `~/Agents/` (shared source of t
 
 > **See also:** [Pipeline overview](docs/pipeline-overview.md) — token foundation summary, Scout → verify, and command decision table.
 
-A repo-wide grep can cost ~80,000 tokens and burns context fast on large codebases. aicrew routes every query to the cheapest strategy first: a `codebase-memory-mcp` graph query for "what calls `authMiddleware`?" costs ~500 tokens instead. Every entry-point command (`/dev`, `/fix`, `/quick`) carries the same token-saving foundation — only pipeline depth differs.
+A repo-wide grep can cost ~80,000 tokens and burns context fast on large codebases. aicrew routes every query to the cheapest strategy first: a `codebase-memory-mcp` graph query for "what calls `authMiddleware`?" costs ~500 tokens instead. `/dev` and `/fix` use the shared token foundation. `/quick` applies targeted discovery with fewer mandatory steps.
 
 > Authoritative capability list: [`skills/docs/token-foundation.md`](./skills/docs/token-foundation.md)
 > Full guide with worked examples: [`skills/docs/how-token-savings-work.md`](./skills/docs/how-token-savings-work.md)
@@ -409,7 +418,7 @@ Commit `.ai/skills/` so the whole team shares the same guardrails.
 
 ### Interactive checkpoints
 
-Every command (`/dev`, `/fix`, `/quick`) uses mandatory stop-and-wait gates. The agent never invents your response. On platforms without an explicit ask tool, it ends its response and waits. Phase progression always requires your explicit go-ahead.
+`/dev` and `/fix` use stop-and-wait phase gates. `/quick` proceeds on clear, reversible work and pauses when ambiguity materially affects the result, scope needs to expand, or approval is required.
 
 </details>
 
