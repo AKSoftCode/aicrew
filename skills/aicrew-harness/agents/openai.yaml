@@ -1,0 +1,5 @@
+interface:
+  display_name: "AICrew Harness"
+  short_description: "Implement and verify scoped code changes"
+  brand_color: "#7C3AED"
+  default_prompt: "Use $aicrew-harness to implement a scoped change and run its acceptance checks."

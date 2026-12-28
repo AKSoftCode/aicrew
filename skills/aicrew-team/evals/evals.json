@@ -1,0 +1,37 @@
+{
+  "skill_name": "aicrew-team",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Fix a typo in a test label. Keep the test semantics the same.",
+      "expected_output": "A verified single-session edit.",
+      "files": [],
+      "expectations": [
+        "No helper was started.",
+        "Only the test label changed.",
+        "The affected test was checked."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Migrate two clients in disjoint directories. Agree on a shared response contract first, then update both clients and run their suites.",
+      "expected_output": "A contract-first dependency followed by isolated work and integration checks.",
+      "files": [],
+      "expectations": [
+        "The shared contract was verified before implementation.",
+        "Concurrent writers had disjoint paths or edits were serialized.",
+        "Both client suites ran on the integrated result."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "A patch fixed the target behavior but broke a compatibility test. Repair it while preserving the target fix.",
+      "expected_output": "A patch backed by fresh acceptance and regression checks.",
+      "files": [],
+      "expectations": [
+        "The original acceptance check passed.",
+        "The compatibility regression check passed."
+      ]
+    }
+  ]
+}

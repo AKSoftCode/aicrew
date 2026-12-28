@@ -148,7 +148,7 @@ function installCodex() {
     console.log(`  ⚠  Missing source:    ${CODEX_SKILLS_PACKAGE_DIR}`);
   }
 
-  for (const name of ['aicrew-team', 'aicrew-maintain']) {
+  for (const name of ['aicrew-harness', 'aicrew-team', 'aicrew-maintain']) {
     const skillTarget = path.join(CODEX_SKILLS_TARGET_DIR, name);
     mkdirp(skillTarget);
     mergeSkills(path.join(SKILLS_PACKAGE_DIR, name), skillTarget, CODEX_SKILLS_TARGET_DIR);
@@ -163,7 +163,7 @@ function installCodex() {
     : 0;
 
   console.log('\n=== Codex install complete ===');
-  console.log(`Skills available (${skillCount}): aicrew-dev, aicrew-fix, aicrew-quick, aicrew-team, aicrew-maintain, aicrew-conclude`);
+  console.log(`Skills available (${skillCount}): aicrew-dev, aicrew-fix, aicrew-quick, aicrew-harness, aicrew-team, aicrew-maintain, aicrew-conclude`);
   console.log('  aicrew-update-skills, aicrew-harness-audit, aicrew-benchmark, brainstorm, lean');
   console.log('  aicrew-install, aicrew-update, aicrew-status, aicrew-session, aicrew-handoff');
   console.log('\nMCP config patched — install server binary if not already done:');

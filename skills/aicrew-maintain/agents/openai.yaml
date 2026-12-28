@@ -1,0 +1,5 @@
+interface:
+  display_name: "AICrew Maintain"
+  short_description: "Research and evaluate harness improvements"
+  brand_color: "#7C3AED"
+  default_prompt: "Use $aicrew-maintain to review one harness improvement against my project preferences."

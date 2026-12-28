@@ -206,7 +206,7 @@ AFTER INSTALL
     Setup actions (install/update/status/agent-kit/cursor-plugin) are CLI commands above.
 
   Codex — skill names:
-    aicrew-dev, aicrew-fix, aicrew-quick, aicrew-team, aicrew-maintain, aicrew-conclude, aicrew-harness-audit
+    aicrew-dev, aicrew-fix, aicrew-quick, aicrew-harness, aicrew-team, aicrew-maintain, aicrew-conclude, aicrew-harness-audit
     aicrew-update-skills, brainstorm, lean
     aicrew-install, aicrew-update, aicrew-status, aicrew-session, aicrew-handoff
 

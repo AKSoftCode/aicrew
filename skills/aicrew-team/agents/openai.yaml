@@ -1,0 +1,5 @@
+interface:
+  display_name: "AICrew Team"
+  short_description: "Coordinate coding roles and verify integration"
+  brand_color: "#7C3AED"
+  default_prompt: "Use $aicrew-team to coordinate an API migration and verify both client suites."

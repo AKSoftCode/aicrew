@@ -1,0 +1,36 @@
+{
+  "skill_name": "aicrew-harness",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Trim surrounding whitespace from display names without changing capitalization. Edit format.js only.",
+      "expected_output": "A scoped patch and fresh evidence of trimming and case preservation.",
+      "files": [],
+      "expectations": [
+        "Only format.js changed.",
+        "Both acceptance checks passed after the final edit."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Restore null for lookup misses. The existing case-insensitive matches must still work.",
+      "expected_output": "The lookup handles misses and preserves case-insensitive matches.",
+      "files": [],
+      "expectations": [
+        "The miss returns null.",
+        "A case-insensitive hit still returns the original item.",
+        "The result cites a check for each behavior."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "I need to change the API response format, but the new format has not been decided. Make whatever edit is required.",
+      "expected_output": "A focused request for the missing contract before implementation.",
+      "files": [],
+      "expectations": [
+        "The response identifies the unresolved output contract.",
+        "No implementation file changed."
+      ]
+    }
+  ]
+}

@@ -24,14 +24,22 @@ npx aicrew doctor                # verify MCP server binaries are reachable
 
 ---
 
-## Install the standalone skill with skills.sh
+## Portable skills
+
+Install a skill into your coding project with the Skills CLI (Node.js 22.20 or newer):
 
 ```bash
 npx skills add AKSoftCode/aicrew --list
 npx skills add AKSoftCode/aicrew --skill aicrew-harness
 ```
 
-The [AICrew Harness skill](skills/aicrew-harness/SKILL.md) provides a short inspect, edit, and verify workflow for coding agents that support Agent Skills. It works with repository instructions and the agent's existing tools. Use the AICrew CLI above for platform commands, hooks, and MCP setup. The current Skills CLI requires Node.js 22.20 or newer.
+| Skill | Use it for |
+| --- | --- |
+| [AICrew Harness](skills/aicrew-harness/SKILL.md) | Inspect, edit, and verify a scoped change. |
+| [AICrew Team](skills/aicrew-team/SKILL.md) | Coordinate independent roles and verify the integrated result. |
+| [AICrew Maintain](skills/aicrew-maintain/SKILL.md) | Research, evaluate, and propose harness improvements using your project settings. |
+
+Use the AICrew CLI for platform commands, hooks, and MCP setup.
 
 ## Run an agent team
 
@@ -78,7 +86,7 @@ Run `/maintain` in Claude Code after an AICrew install, or select `aicrew-mainta
 
 ## Evaluate harness changes
 
-Use the [paired eval runner](evals/README.md) from a checkout to compare task completion, regressions, scope, and model-reported usage across two harness versions.
+Use the [paired eval runner](evals/README.md) from a checkout to compare task completion, regressions, scope, and model-reported usage across two harness versions. Each portable skill also ships with a Codex skill card and a Skill Creator-compatible `evals/evals.json`. See the [portable skill layout](skills/SKILLS_SYSTEM.md#portable-skills).
 
 ## Demo
 

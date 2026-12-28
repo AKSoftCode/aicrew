@@ -400,3 +400,16 @@ RED → GREEN → REFACTOR per acceptance criterion. Relaxed mode requires opt-o
 | `~/Agents/hooks/session-memory.py` | Journal format |
 | `~/Agents/hooks/security-guard.py` | Security anti-patterns |
 | `~/Agents/setup.sh` | Platforms, symlinks, hooks |
+
+## Portable skills
+
+The source for each public skill lives in `skills/<name>/`. The same folder is used for Skills CLI discovery and native installation. Existing platform commands and Codex-only wrappers keep their current entry points.
+
+| Path | Purpose |
+| --- | --- |
+| `SKILL.md` | Agent Skills frontmatter and the short workflow |
+| `agents/openai.yaml` | Codex skill picker metadata and an example prompt |
+| `references/` | Optional guidance loaded when the workflow needs it |
+| `evals/evals.json` | Skill Creator prompts and observable expectations for development |
+
+The skill eval definitions are separate from the paired runner in the repository's `evals/` directory. Use the paired runner for executable fixture checks and provider-reported usage. [Agent Skills format](https://agentskills.io/specification) · [Skill Creator eval schema](https://github.com/anthropics/skills/blob/main/skills/skill-creator/references/schemas.md)
